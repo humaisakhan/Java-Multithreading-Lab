@@ -6,8 +6,16 @@ public class Main {
 		Thread t1 = new Thread(new CalculationThread());
         Thread t2 = new Thread(new LoggingThread());
 
-        t1.start();
-        t2.start();
+        try {
+            t1.start();
+            t1.join();
+
+            t2.start();
+            t2.join();
+
+        } catch (InterruptedException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     static class CalculationThread implements Runnable {
